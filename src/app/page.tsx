@@ -1,9 +1,9 @@
-import Podium, { type ChampOdds } from "@/components/Podium";
+import BracketHero from "@/components/bracket/BracketHero";
 import PredictionsPanel from "@/components/predictions/PredictionsPanel";
 import RankingsTable from "@/components/RankingsTable";
 import { currentCfbdSeason, fetchSeasonData } from "@/lib/cfbd";
 import { calculateMeritRankings, topN } from "@/lib/meritFormula";
-import { loadPredictions, type Predictions } from "@/lib/predictions";
+import { loadPredictions } from "@/lib/predictions";
 
 export const revalidate = 86400; // fallback daily; Sunday cron forces a fresh pull
 
@@ -17,7 +17,6 @@ function formatUpdated(iso: string): string {
       hour: "numeric",
       minute: "2-digit",
       timeZone: "America/Denver",
-      timeZoneName: "short",
     }).format(new Date(iso));
   } catch {
     return iso;
@@ -78,16 +77,16 @@ const PREDICTION_BLOCKS = [
     items: [
       "LambdaRank trained on every CFP committee ranking since 2014",
       "Sees the Pure Merit résumé plus conference and program brand, because the real committee does",
-      "Backtest on 2024–25: 10.75 of the committee's top 12 matched each week",
+      "Used to seed the Real CFP bracket until Selection Sunday locks the official field",
     ],
   },
   {
     n: "C",
     title: "Season simulator",
     items: [
-      "10,000 runs of the remaining schedule, then conference title games (top two in the standings)",
-      "Real CFP: 5 highest-ranked champs + 7 at-large, top 4 get byes, 5–8 host round one",
-      "Pure Merit: top 12 of this board, seeded straight, so you can see what the formula would pick",
+      "10,000 runs of the remaining schedule, then conference title games",
+      "Real CFP bracket follows 2026–27 auto-bid rules; Pure Merit uses this board's top 12",
+      "Grey paths on the hero are the model's projected winners with win probabilities — not official results",
     ],
   },
   {
@@ -100,14 +99,6 @@ const PREDICTION_BLOCKS = [
     ],
   },
 ] as const;
-
-function champOddsFor(p: Predictions | null, teamId: number | undefined): ChampOdds | null {
-  if (!p || teamId === undefined) return null;
-  const real = p.titleOdds.real.find((t) => t.teamId === teamId);
-  const merit = p.titleOdds.merit.find((t) => t.teamId === teamId);
-  if (!real) return null;
-  return { real: real.champion, merit: merit?.champion ?? 0, playoff: real.playoff };
-}
 
 export default async function Home() {
   let error: string | null = null;
@@ -130,7 +121,6 @@ export default async function Home() {
     const err = seasonResult.err;
     error = err instanceof Error ? err.message : "Failed to load rankings.";
   }
-  const champOdds = champOddsFor(predictions, top25[0]?.teamId);
 
   return (
     <div className="min-h-screen bg-background bg-glow bg-no-repeat font-sans text-foreground">
@@ -170,7 +160,7 @@ export default async function Home() {
           </div>
         ) : (
           <>
-            <Podium teams={top25} champOdds={champOdds} />
+            {predictions && <BracketHero predictions={predictions} />}
             {predictions && <PredictionsPanel predictions={predictions} />}
 
             <section className="mt-16">
@@ -182,7 +172,7 @@ export default async function Home() {
                 <div className="mt-2 flex flex-wrap items-end justify-between gap-3">
                   <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">Top 25</h2>
                   <p className="text-sm text-muted-foreground">
-                    Select or hover a team to see the breakdown.
+                    Pure Merit résumé — select or hover a team for the breakdown.
                   </p>
                 </div>
               </div>
@@ -230,9 +220,8 @@ export default async function Home() {
               How the predictions work
             </h2>
             <p className="mt-3 max-w-3xl text-sm leading-relaxed text-muted-foreground sm:text-base">
-              The rankings above are pure résumé. The predictions are a separate layer: they
-              forecast what happens next, and they can only use information available
-              before each game kicks off.
+              The Top 25 is pure résumé. The bracket and title odds forecast what happens
+              next, and they can only use information available before each game kicks off.
             </p>
           </div>
           <div className="grid gap-px overflow-hidden rounded-lg border border-border bg-border sm:grid-cols-2">

@@ -4,7 +4,7 @@ import bundled from "../../public/data/predictions.json";
 export const PREDICTIONS_CACHE_TAG = "ml-predictions";
 const PREDICTIONS_URL =
   "https://raw.githubusercontent.com/lafebenn/cfb-pure-merit/main/public/data/predictions.json";
-const SCHEMA_VERSION = 1;
+const SCHEMA_VERSION = 2;
 /** Hide panels if the weekly job hasn't run in this long. */
 const MAX_AGE_DAYS = 10;
 
@@ -64,6 +64,77 @@ export interface DarkHorse extends PredTeam {
 
 export type BracketFormat = "real" | "merit";
 
+export interface BracketTeam {
+  seed: number;
+  teamId: number;
+  school: string;
+  conference: string | null;
+  logo: string | null;
+  color: string | null;
+  projected: boolean;
+  autoBid: boolean;
+  committeeRank: number | null;
+  meritRank: number | null;
+}
+
+export interface BracketGameBase {
+  id: string;
+  bowl: string;
+  venue: string;
+  date: string;
+  dateLabel: string;
+  projectedWinnerSeed: number;
+}
+
+export interface BracketFirstRound extends BracketGameBase {
+  slot: string;
+  homeSeed: number;
+  awaySeed: number;
+  pHome: number;
+}
+
+export interface BracketQuarterfinal extends BracketGameBase {
+  byeSeed: number;
+  oppSeed: number;
+  pBye: number;
+}
+
+export interface BracketSemifinal extends BracketGameBase {
+  seedA: number;
+  seedB: number;
+  pA: number;
+}
+
+export interface BracketChampionship extends BracketGameBase {
+  seedA: number;
+  seedB: number;
+  pA: number;
+}
+
+export interface BracketView {
+  format: BracketFormat;
+  source: "official" | "projected" | "merit";
+  selectionLocked: boolean;
+  selectionSunday: string;
+  field: BracketTeam[];
+  rounds: {
+    firstRound: BracketFirstRound[];
+    quarterfinals: BracketQuarterfinal[];
+    semifinals: BracketSemifinal[];
+    championship: BracketChampionship;
+  };
+  projectedChampion: {
+    seed: number;
+    teamId: number;
+    school: string;
+    logo: string | null;
+    color: string | null;
+    pathProb: number;
+    projected: boolean;
+  };
+  note: string;
+}
+
 export interface Predictions {
   schemaVersion: number;
   generatedAt: string;
@@ -77,6 +148,7 @@ export interface Predictions {
     BracketFormat,
     { seed: number; teamId: number; school: string; avgSeed: number; playoff: number }[]
   >;
+  brackets?: Record<BracketFormat, BracketView>;
   fieldOverlap: number;
   darkHorse: DarkHorse | null;
 }

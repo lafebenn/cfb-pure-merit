@@ -44,6 +44,7 @@ function UpsetRow({ alert }: { alert: UpsetAlert }) {
 
 function UpsetAlerts({ predictions }: { predictions: Predictions }) {
   const alerts = predictions.upsetAlerts.slice(0, 3);
+  if (alerts.length === 0) return null;
   return (
     <article className="flex flex-col rounded-lg border border-border bg-card p-4 sm:p-5">
       <div className="flex items-center justify-between">
@@ -56,17 +57,11 @@ function UpsetAlerts({ predictions }: { predictions: Predictions }) {
           </span>
         )}
       </div>
-      {alerts.length === 0 ? (
-        <p className="mt-4 text-sm text-muted-foreground">
-          No ranked favorite is in real danger this week.
-        </p>
-      ) : (
-        <ul className="mt-4 divide-y divide-border">
-          {alerts.map((a) => (
-            <UpsetRow key={a.gameId} alert={a} />
-          ))}
-        </ul>
-      )}
+      <ul className="mt-4 divide-y divide-border">
+        {alerts.map((a) => (
+          <UpsetRow key={a.gameId} alert={a} />
+        ))}
+      </ul>
       <p className="mt-auto pt-4 text-xs leading-snug text-muted-foreground">
         Underdog win chance from the game model. Shown when a top-25 favorite is 35% or
         more likely to lose.
@@ -117,8 +112,8 @@ function DarkHorseCard({ horse }: { horse: DarkHorse }) {
         </div>
       </dl>
       <p className="relative mt-3 text-xs leading-snug text-muted-foreground">
-        Best title odds outside the top 8 and the six favorites. Makes the real playoff in{" "}
-        {pct(horse.playoffOdds)} of simulations.
+        Best Pure Merit title odds outside the top 8 and the six favorites. Makes the real
+        playoff in {pct(horse.playoffOdds)} of simulations.
       </p>
       {ng && (
         <p className="relative mt-auto pt-4 font-mono text-[11px] text-muted-foreground">
@@ -131,12 +126,16 @@ function DarkHorseCard({ horse }: { horse: DarkHorse }) {
 }
 
 export default function PredictionsPanel({ predictions }: { predictions: Predictions }) {
+  const hasUpsets = predictions.upsetAlerts.length > 0;
   return (
-    <section className="mt-10" aria-label="Model predictions">
+    <section className="mt-12" aria-label="Model predictions">
       <div className="mb-4 flex flex-wrap items-end justify-between gap-2">
-        <p className="font-mono text-xs uppercase tracking-[0.25em] text-primary">
-          Model predictions
-        </p>
+        <div>
+          <p className="font-mono text-xs uppercase tracking-[0.25em] text-primary">
+            Model predictions
+          </p>
+          <h2 className="mt-1 text-2xl font-bold tracking-tight sm:text-3xl">Title odds</h2>
+        </div>
         <a
           href="#predictions-method"
           className="font-mono text-[10px] text-muted-foreground hover:text-foreground"
@@ -150,16 +149,17 @@ export default function PredictionsPanel({ predictions }: { predictions: Predict
           · how it works →
         </a>
       </div>
-      <div className="grid gap-3 lg:grid-cols-3">
-        <UpsetAlerts predictions={predictions} />
+
+      <div
+        className={`grid gap-3 ${
+          hasUpsets || predictions.darkHorse ? "lg:grid-cols-2" : ""
+        }`}
+      >
         <TitleOdds predictions={predictions} />
-        {predictions.darkHorse ? (
-          <DarkHorseCard horse={predictions.darkHorse} />
-        ) : (
-          <article className="rounded-lg border border-border bg-card p-5 text-sm text-muted-foreground">
-            No dark horse this week. The top of the board owns every simulated title.
-          </article>
-        )}
+        <div className="grid gap-3">
+          {predictions.darkHorse && <DarkHorseCard horse={predictions.darkHorse} />}
+          <UpsetAlerts predictions={predictions} />
+        </div>
       </div>
     </section>
   );

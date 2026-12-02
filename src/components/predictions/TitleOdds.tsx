@@ -10,12 +10,13 @@ const FORMATS: { id: BracketFormat; label: string; blurb: string }[] = [
     id: "real",
     label: "Real CFP",
     blurb:
-      "5 highest-ranked conference champs + 7 at-large, ranked by our committee emulator (it learns the committee's habits, bias included).",
+      "Default. 2026–27 auto-bids (4 power champs + top G5 champ, ND if top-12) plus at-larges, ranked the way the committee does — brand and conference included.",
   },
   {
     id: "merit",
     label: "Pure Merit",
-    blurb: "Top 12 of this board after the simulated season, seeded straight. No committee.",
+    blurb:
+      "Same season sims, but the field is the Pure Merit top 12 only. No committee, no auto-bids — so you can see who the résumé formula would crown instead.",
   },
 ];
 

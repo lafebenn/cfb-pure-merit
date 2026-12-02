@@ -10,12 +10,13 @@ import numpy as np
 import pandas as pd
 from scipy.stats import norm
 
+from cfbml.bracket import build_bracket
 from cfbml.config import PREDICTIONS_PATH, REPORTS_DIR, current_season
 from cfbml.ingest.backfill import load_table
 from cfbml.merit import merit_rankings
 from cfbml.sim.season import STAGES, SeasonContext, load_context, simulate
 
-SCHEMA_VERSION = 1
+SCHEMA_VERSION = 2
 UPSET_MIN_PROB = 0.35
 DARK_HORSE_OUTSIDE_TOP = 8
 DARK_HORSE_EXCLUDE_FAVORITES = 6
@@ -192,6 +193,10 @@ def build(season: int, n_sims: int, seed: int) -> dict:
     week, alerts = upset_alerts(ctx, ranks)
     sim = simulate(ctx, n_sims=n_sims, seed=seed)
     st = sim["teams"]
+    brackets = {
+        "real": build_bracket(ctx, st, ranks, "real"),
+        "merit": build_bracket(ctx, st, ranks, "merit"),
+    }
     return {
         "schemaVersion": SCHEMA_VERSION,
         "generatedAt": datetime.now(timezone.utc).isoformat(timespec="seconds"),
@@ -204,6 +209,7 @@ def build(season: int, n_sims: int, seed: int) -> dict:
                       "merit": title_odds(st, ctx, ranks, "merit")},
         "projectedField": {"real": projected_field(st, "real"),
                            "merit": projected_field(st, "merit")},
+        "brackets": brackets,
         "fieldOverlap": round(sim["field_overlap_mean"], 2),
         "darkHorse": dark_horse(st, ctx, ranks),
         "models": _model_summary(),
