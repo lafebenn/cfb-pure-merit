@@ -139,14 +139,31 @@ def build_dataset() -> pd.DataFrame:
     return out
 
 
-def train(df: pd.DataFrame, rounds: int, decay: float = 0.9) -> lgb.Booster:
-    """Recent committees weigh more (membership and philosophy drift year to year)."""
+def _dataset(df: pd.DataFrame, decay: float, reference: lgb.Dataset | None = None) -> lgb.Dataset:
     df = df.sort_values(["season", "week"], kind="stable")
     sizes = df.groupby(["season", "week"], sort=False).size()
     weight = decay ** (df.season.max() - df.season).to_numpy(float)
-    ds = lgb.Dataset(df[FEATURES].astype(float), df.relevance, group=sizes.to_numpy(),
-                     weight=weight)
-    return lgb.train(dict(PARAMS, label_gain=LABEL_GAIN), ds, num_boost_round=rounds)
+    return lgb.Dataset(df[FEATURES].astype(float), df.relevance, group=sizes.to_numpy(),
+                       weight=weight, reference=reference)
+
+
+def best_rounds(train_df: pd.DataFrame, valid_df: pd.DataFrame, decay: float = 0.9,
+                max_rounds: int = 800) -> int:
+    """Early-stop rounds on a held-out season block (mirrors the game model)."""
+    if valid_df.empty:
+        return 400
+    ds = _dataset(train_df, decay)
+    dv = _dataset(valid_df, decay, reference=ds)
+    b = lgb.train(dict(PARAMS, label_gain=LABEL_GAIN), ds, num_boost_round=max_rounds,
+                  valid_sets=[dv], callbacks=[lgb.early_stopping(80, verbose=False)])
+    # Floor above the old fixed-400 default's early plateau; avoid tiny trees.
+    return max(150, int(b.best_iteration or 400))
+
+
+def train(df: pd.DataFrame, rounds: int, decay: float = 0.9) -> lgb.Booster:
+    """Recent committees weigh more (membership and philosophy drift year to year)."""
+    return lgb.train(dict(PARAMS, label_gain=LABEL_GAIN), _dataset(df, decay),
+                     num_boost_round=rounds)
 
 
 def evaluate(booster: lgb.Booster, df: pd.DataFrame) -> dict:
@@ -178,16 +195,27 @@ def evaluate(booster: lgb.Booster, df: pd.DataFrame) -> dict:
 
 
 def main() -> None:
+    import sys
+
     ap = argparse.ArgumentParser()
-    ap.add_argument("--rounds", type=int, default=400)
+    ap.add_argument("--rounds", type=int, default=None,
+                    help="Override boost rounds (default: early-stop on last two train seasons)")
     args = ap.parse_args()
     df = build_dataset()
     df.to_parquet(PROCESSED_DIR / "committee_dataset.parquet", index=False)
 
     report = {}
     for season in TEST_SEASONS:
-        booster = train(df[df.season < season], args.rounds)
+        hist = df[df.season < season]
+        last = int(hist.season.max()) if len(hist) else season - 1
+        valid = hist[hist.season >= last - 1]
+        train_part = hist[hist.season < last - 1]
+        if train_part.empty:
+            train_part, valid = hist, hist.iloc[0:0]
+        rounds = args.rounds or best_rounds(train_part, valid)
+        booster = train(hist, rounds)
         report[season] = evaluate(booster, df[df.season == season])
+        report[season]["rounds"] = rounds
     pooled = {k: float(np.mean([report[s][k] for s in TEST_SEASONS]))
               for k in ("spearman_top25", "top12_overlap", "top4_overlap",
                         "final_week_top12_overlap")}
@@ -196,13 +224,20 @@ def main() -> None:
     (REPORTS_DIR / "committee_backtest.json").write_text(
         json.dumps({"by_season": report, "pooled": pooled, "ship_gate": gate}, indent=2))
     print(json.dumps(pooled, indent=2), "\nship gate:", gate)
+    if not all(gate.values()):
+        sys.exit("committee model failed its ship gate; keeping the previous artifacts")
 
-    final = train(df[df.season <= max(TEST_SEASONS)], args.rounds)
+    prod = df[df.season <= max(TEST_SEASONS)]
+    last = int(prod.season.max())
+    rounds = args.rounds or best_rounds(prod[prod.season < last - 1],
+                                        prod[prod.season >= last - 1])
+    final = train(prod, rounds)
     ARTIFACTS_DIR.mkdir(parents=True, exist_ok=True)
     final.save_model(str(ARTIFACTS_DIR / "committee.lgb.txt"))
-    (ARTIFACTS_DIR / "committee.meta.json").write_text(json.dumps({"features": FEATURES}))
+    (ARTIFACTS_DIR / "committee.meta.json").write_text(
+        json.dumps({"features": FEATURES, "rounds": rounds}))
     imp = pd.Series(final.feature_importance("gain"), index=FEATURES).sort_values(ascending=False)
-    print("top features:", imp.head(8).round(0).to_dict())
+    print(f"saved committee: rounds={rounds}; top features:", imp.head(8).round(0).to_dict())
 
 
 if __name__ == "__main__":

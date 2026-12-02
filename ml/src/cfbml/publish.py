@@ -48,6 +48,11 @@ def current_ranks(ctx: SeasonContext) -> dict[str, dict[int, int]]:
 
 
 def upset_alerts(ctx: SeasonContext, ranks: dict, limit: int = 6) -> tuple[int | None, list]:
+    """Rank by model−market edge when a line exists; otherwise by underdog win prob.
+
+    Favorite rank is context only (filter to top-25 favorites), not the sort key — that
+    used to push brand-name upsets ahead of quieter model edges.
+    """
     rem = ctx.remaining
     if rem.empty:
         return None, []
@@ -70,6 +75,10 @@ def upset_alerts(ctx: SeasonContext, ranks: dict, limit: int = 6) -> tuple[int |
                        if r is not None)
         if dog_p < UPSET_MIN_PROB or fav_rank > 25:
             continue
+        edge = None if mkt_dog is None else dog_p - mkt_dog
+        # Prefer games where the model likes the dog more than the market; no-line
+        # games fall back to raw underdog probability.
+        score = edge if edge is not None else dog_p
         card = lambda t: _team_card({"team_id": t, **teams.loc[t].to_dict()}, ranks)  # noqa: E731
         alerts.append({
             "gameId": int(g.game_id),
@@ -81,9 +90,11 @@ def upset_alerts(ctx: SeasonContext, ranks: dict, limit: int = 6) -> tuple[int |
             "underdog": card(dog),
             "underdogWinProb": round(dog_p, 4),
             "marketUnderdogWinProb": None if mkt_dog is None else round(mkt_dog, 4),
+            "edge": None if edge is None else round(edge, 4),
             "spread": None if not has_line else float(g.spread),
             "model": g.model,
-            "score": round(dog_p * (26 - fav_rank) / 25, 4),
+            "favoriteRank": int(fav_rank),
+            "score": round(score, 4),
         })
     alerts.sort(key=lambda a: a["score"], reverse=True)
     return week, alerts[:limit]
@@ -115,15 +126,19 @@ def projected_field(sim_teams: pd.DataFrame, fmt: str) -> list[dict]:
 
 
 def dark_horse(sim_teams: pd.DataFrame, ctx: SeasonContext, ranks: dict) -> dict | None:
-    """Best title odds among teams that are neither top-8 now nor a top-6 title favorite."""
+    """Best Pure Merit title odds among teams outside the current merit top-8.
+
+    Favorites are excluded by merit_champion (not real_champion) so the sleeper
+    card is not ordered by the committee emulator's brand tilt.
+    """
     df = sim_teams.copy()
     df["merit_rank_now"] = df.team_id.map(ranks["merit"])
-    favorites = set(df.nlargest(DARK_HORSE_EXCLUDE_FAVORITES, "real_champion").team_id)
+    favorites = set(df.nlargest(DARK_HORSE_EXCLUDE_FAVORITES, "merit_champion").team_id)
     pool = df[(df.merit_rank_now > DARK_HORSE_OUTSIDE_TOP) & ~df.team_id.isin(favorites)]
-    pool = pool[pool.real_champion > 0]
+    pool = pool[pool.merit_champion > 0]
     if pool.empty:
         return None
-    best = pool.sort_values(["real_champion", "merit_champion"], ascending=False).iloc[0]
+    best = pool.sort_values(["merit_champion", "merit_playoff"], ascending=False).iloc[0]
     meta = ctx.teams.set_index("team_id").loc[best.team_id].to_dict()
     card = _team_card({"team_id": best.team_id, **meta}, ranks)
     card.update({

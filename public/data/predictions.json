@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "generatedAt": "2026-11-29T22:35:56+00:00",
+ "generatedAt": "2026-11-29T20:58:04+00:00",
  "season": 2026,
  "nextWeek": 15,
  "nSims": 10000,
@@ -18,11 +18,11 @@
     "committeeRank": 1,
     "playoff": 1.0,
     "bye": 0.7071,
-    "quarterfinal": 0.9884,
-    "semifinal": 0.7549,
-    "final": 0.568,
-    "champion": 0.4222,
-    "avgSeed": 2.38,
+    "quarterfinal": 0.9814,
+    "semifinal": 0.7598,
+    "final": 0.5671,
+    "champion": 0.4211,
+    "avgSeed": 2.59,
     "confChampion": 0.7071
    },
    {
@@ -34,12 +34,12 @@
     "meritRank": 2,
     "committeeRank": 4,
     "playoff": 1.0,
-    "bye": 1.0,
-    "quarterfinal": 1.0,
-    "semifinal": 0.5277,
-    "final": 0.2709,
-    "champion": 0.1425,
-    "avgSeed": 3.18,
+    "bye": 0.9376,
+    "quarterfinal": 0.9952,
+    "semifinal": 0.5592,
+    "final": 0.2899,
+    "champion": 0.1485,
+    "avgSeed": 3.41,
     "confChampion": 0.0
    },
    {
@@ -52,11 +52,11 @@
     "committeeRank": 3,
     "playoff": 1.0,
     "bye": 0.2929,
-    "quarterfinal": 0.8456,
-    "semifinal": 0.4295,
-    "final": 0.2214,
-    "champion": 0.0968,
-    "avgSeed": 5.29,
+    "quarterfinal": 0.856,
+    "semifinal": 0.4059,
+    "final": 0.2172,
+    "champion": 0.0964,
+    "avgSeed": 5.28,
     "confChampion": 0.2929
    },
    {
@@ -69,11 +69,11 @@
     "committeeRank": 7,
     "playoff": 1.0,
     "bye": 0.5651,
-    "quarterfinal": 0.9099,
-    "semifinal": 0.4861,
-    "final": 0.2367,
-    "champion": 0.0839,
-    "avgSeed": 3.83,
+    "quarterfinal": 0.9097,
+    "semifinal": 0.4928,
+    "final": 0.23,
+    "champion": 0.0837,
+    "avgSeed": 3.84,
     "confChampion": 0.5651
    },
    {
@@ -85,12 +85,12 @@
     "meritRank": 1,
     "committeeRank": 2,
     "playoff": 1.0,
-    "bye": 1.0,
-    "quarterfinal": 1.0,
-    "semifinal": 0.5336,
-    "final": 0.2265,
-    "champion": 0.0803,
-    "avgSeed": 2.42,
+    "bye": 0.6189,
+    "quarterfinal": 0.9244,
+    "semifinal": 0.5249,
+    "final": 0.2263,
+    "champion": 0.081,
+    "avgSeed": 3.0,
     "confChampion": 0.6189
    },
    {
@@ -101,13 +101,13 @@
     "color": "#990000",
     "meritRank": 14,
     "committeeRank": 14,
-    "playoff": 0.9718,
-    "bye": 0.0,
-    "quarterfinal": 0.7589,
-    "semifinal": 0.3529,
-    "final": 0.1547,
-    "champion": 0.0634,
-    "avgSeed": 6.83,
+    "playoff": 0.9976,
+    "bye": 0.0624,
+    "quarterfinal": 0.7536,
+    "semifinal": 0.3335,
+    "final": 0.1433,
+    "champion": 0.0611,
+    "avgSeed": 6.41,
     "confChampion": 0.77
    },
    {
@@ -120,12 +120,29 @@
     "committeeRank": 8,
     "playoff": 1.0,
     "bye": 0.4349,
-    "quarterfinal": 0.6917,
-    "semifinal": 0.2874,
-    "final": 0.0956,
-    "champion": 0.0361,
-    "avgSeed": 6.8,
+    "quarterfinal": 0.7576,
+    "semifinal": 0.2891,
+    "final": 0.1069,
+    "champion": 0.038,
+    "avgSeed": 6.15,
     "confChampion": 0.4349
+   },
+   {
+    "teamId": 2641,
+    "school": "Texas Tech",
+    "conference": "Big 12",
+    "logo": "https://cdn.collegefootballdata.com/logos/500/2641.png",
+    "color": "#c30020",
+    "meritRank": 5,
+    "committeeRank": 11,
+    "playoff": 1.0,
+    "bye": 0.3811,
+    "quarterfinal": 0.7975,
+    "semifinal": 0.299,
+    "final": 0.0978,
+    "champion": 0.0298,
+    "avgSeed": 6.1,
+    "confChampion": 0.3811
    },
    {
     "teamId": 2633,
@@ -137,29 +154,12 @@
     "committeeRank": 5,
     "playoff": 1.0,
     "bye": 0.0,
-    "quarterfinal": 0.5512,
-    "semifinal": 0.1914,
-    "final": 0.0857,
-    "champion": 0.0295,
-    "avgSeed": 7.67,
+    "quarterfinal": 0.4641,
+    "semifinal": 0.1351,
+    "final": 0.0556,
+    "champion": 0.0218,
+    "avgSeed": 8.32,
     "confChampion": 0.0
-   },
-   {
-    "teamId": 2641,
-    "school": "Texas Tech",
-    "conference": "Big 12",
-    "logo": "https://cdn.collegefootballdata.com/logos/500/2641.png",
-    "color": "#c30020",
-    "meritRank": 5,
-    "committeeRank": 11,
-    "playoff": 1.0,
-    "bye": 0.0,
-    "quarterfinal": 0.5962,
-    "semifinal": 0.203,
-    "final": 0.0651,
-    "champion": 0.0215,
-    "avgSeed": 6.9,
-    "confChampion": 0.3811
    },
    {
     "teamId": 2294,
@@ -169,13 +169,13 @@
     "color": "#000000",
     "meritRank": 13,
     "committeeRank": 13,
-    "playoff": 1.0,
+    "playoff": 0.8396,
     "bye": 0.0,
-    "quarterfinal": 0.3453,
-    "semifinal": 0.1322,
-    "final": 0.0474,
-    "champion": 0.016,
-    "avgSeed": 9.8,
+    "quarterfinal": 0.2316,
+    "semifinal": 0.0924,
+    "final": 0.0371,
+    "champion": 0.0113,
+    "avgSeed": 10.47,
     "confChampion": 0.0
    },
    {
@@ -186,14 +186,14 @@
     "color": "#0a254e",
     "meritRank": 10,
     "committeeRank": null,
-    "playoff": 0.7289,
+    "playoff": 0.7466,
     "bye": 0.0,
-    "quarterfinal": 0.177,
-    "semifinal": 0.064,
-    "final": 0.0166,
+    "quarterfinal": 0.1546,
+    "semifinal": 0.0575,
+    "final": 0.0159,
     "champion": 0.0053,
     "avgSeed": 12.0,
-    "confChampion": 0.7416
+    "confChampion": 0.7596
    },
    {
     "teamId": 252,
@@ -203,13 +203,13 @@
     "color": "#003da5",
     "meritRank": 8,
     "committeeRank": 10,
-    "playoff": 0.7982,
+    "playoff": 0.9326,
     "bye": 0.0,
-    "quarterfinal": 0.0797,
-    "semifinal": 0.0247,
-    "final": 0.0089,
-    "champion": 0.0019,
-    "avgSeed": 10.98,
+    "quarterfinal": 0.1277,
+    "semifinal": 0.0395,
+    "final": 0.0108,
+    "champion": 0.0015,
+    "avgSeed": 10.47,
     "confChampion": 0.0
    }
   ],
@@ -224,10 +224,10 @@
     "committeeRank": 1,
     "playoff": 1.0,
     "bye": 0.7071,
-    "quarterfinal": 0.9754,
-    "semifinal": 0.7674,
-    "final": 0.5816,
-    "champion": 0.4267,
+    "quarterfinal": 0.9756,
+    "semifinal": 0.7675,
+    "final": 0.5817,
+    "champion": 0.4272,
     "avgSeed": 4.04,
     "confChampion": 0.7071
    },
@@ -241,10 +241,10 @@
     "committeeRank": 4,
     "playoff": 1.0,
     "bye": 0.7823,
-    "quarterfinal": 0.9552,
-    "semifinal": 0.6252,
-    "final": 0.3464,
-    "champion": 0.1654,
+    "quarterfinal": 0.9548,
+    "semifinal": 0.6261,
+    "final": 0.3474,
+    "champion": 0.1659,
     "avgSeed": 3.95,
     "confChampion": 0.0
    },
@@ -259,9 +259,9 @@
     "playoff": 1.0,
     "bye": 1.0,
     "quarterfinal": 1.0,
-    "semifinal": 0.5869,
-    "final": 0.2734,
-    "champion": 0.0979,
+    "semifinal": 0.5865,
+    "final": 0.2739,
+    "champion": 0.0981,
     "avgSeed": 1.87,
     "confChampion": 0.6189
    },
@@ -275,10 +275,10 @@
     "committeeRank": 7,
     "playoff": 1.0,
     "bye": 0.5651,
-    "quarterfinal": 0.8786,
-    "semifinal": 0.4857,
-    "final": 0.1974,
-    "champion": 0.0807,
+    "quarterfinal": 0.8785,
+    "semifinal": 0.4847,
+    "final": 0.1965,
+    "champion": 0.0803,
     "avgSeed": 3.25,
     "confChampion": 0.5651
    },
@@ -292,11 +292,11 @@
     "committeeRank": 3,
     "playoff": 1.0,
     "bye": 0.2929,
-    "quarterfinal": 0.631,
-    "semifinal": 0.3011,
-    "final": 0.1404,
-    "champion": 0.0708,
-    "avgSeed": 8.54,
+    "quarterfinal": 0.6285,
+    "semifinal": 0.2998,
+    "final": 0.1398,
+    "champion": 0.0706,
+    "avgSeed": 8.55,
     "confChampion": 0.2929
    },
    {
@@ -309,11 +309,11 @@
     "committeeRank": 14,
     "playoff": 0.77,
     "bye": 0.0,
-    "quarterfinal": 0.5874,
-    "semifinal": 0.2435,
+    "quarterfinal": 0.5868,
+    "semifinal": 0.2434,
     "final": 0.1091,
-    "champion": 0.0495,
-    "avgSeed": 6.55,
+    "champion": 0.0491,
+    "avgSeed": 6.57,
     "confChampion": 0.77
    },
    {
@@ -326,11 +326,11 @@
     "committeeRank": 8,
     "playoff": 1.0,
     "bye": 0.2715,
-    "quarterfinal": 0.6294,
-    "semifinal": 0.2682,
-    "final": 0.1171,
-    "champion": 0.0376,
-    "avgSeed": 7.64,
+    "quarterfinal": 0.6281,
+    "semifinal": 0.2672,
+    "final": 0.1168,
+    "champion": 0.0373,
+    "avgSeed": 7.65,
     "confChampion": 0.4349
    },
    {
@@ -343,11 +343,11 @@
     "committeeRank": 11,
     "playoff": 1.0,
     "bye": 0.3811,
-    "quarterfinal": 0.8036,
-    "semifinal": 0.3151,
-    "final": 0.0995,
+    "quarterfinal": 0.8041,
+    "semifinal": 0.3171,
+    "final": 0.1002,
     "champion": 0.0335,
-    "avgSeed": 5.23,
+    "avgSeed": 5.24,
     "confChampion": 0.3811
    },
    {
@@ -358,13 +358,13 @@
     "color": "#ff8200",
     "meritRank": 11,
     "committeeRank": 5,
-    "playoff": 0.774,
+    "playoff": 0.7697,
     "bye": 0.0,
-    "quarterfinal": 0.2578,
-    "semifinal": 0.0909,
-    "final": 0.0384,
-    "champion": 0.0135,
-    "avgSeed": 11.53,
+    "quarterfinal": 0.2584,
+    "semifinal": 0.0912,
+    "final": 0.0382,
+    "champion": 0.0134,
+    "avgSeed": 11.54,
     "confChampion": 0.0
    },
    {
@@ -375,14 +375,14 @@
     "color": "#0a254e",
     "meritRank": 10,
     "committeeRank": null,
-    "playoff": 0.7416,
+    "playoff": 0.7596,
     "bye": 0.0,
-    "quarterfinal": 0.4558,
-    "semifinal": 0.1162,
-    "final": 0.0382,
-    "champion": 0.0116,
+    "quarterfinal": 0.4663,
+    "semifinal": 0.1186,
+    "final": 0.0387,
+    "champion": 0.0118,
     "avgSeed": 6.04,
-    "confChampion": 0.7416
+    "confChampion": 0.7596
    },
    {
     "teamId": 2294,
@@ -392,13 +392,13 @@
     "color": "#000000",
     "meritRank": 13,
     "committeeRank": 13,
-    "playoff": 0.2943,
+    "playoff": 0.2853,
     "bye": 0.0,
-    "quarterfinal": 0.0955,
-    "semifinal": 0.0342,
-    "final": 0.0167,
+    "quarterfinal": 0.0932,
+    "semifinal": 0.0337,
+    "final": 0.0164,
     "champion": 0.0058,
-    "avgSeed": 11.85,
+    "avgSeed": 11.86,
     "confChampion": 0.0
    },
    {
@@ -411,11 +411,11 @@
     "committeeRank": 10,
     "playoff": 1.0,
     "bye": 0.0,
-    "quarterfinal": 0.3207,
-    "semifinal": 0.094,
-    "final": 0.0284,
+    "quarterfinal": 0.3183,
+    "semifinal": 0.0931,
+    "final": 0.0278,
     "champion": 0.0052,
-    "avgSeed": 9.59,
+    "avgSeed": 9.61,
     "confChampion": 0.0
    }
   ]
@@ -426,85 +426,85 @@
     "seed": 1,
     "teamId": 61,
     "school": "Georgia",
-    "avgSeed": 2.38,
+    "avgSeed": 2.59,
     "playoff": 1.0
    },
    {
     "seed": 2,
     "teamId": 254,
     "school": "Utah",
-    "avgSeed": 2.42,
+    "avgSeed": 3.0,
     "playoff": 1.0
    },
    {
     "seed": 3,
     "teamId": 87,
     "school": "Notre Dame",
-    "avgSeed": 3.18,
+    "avgSeed": 3.41,
     "playoff": 1.0
    },
    {
     "seed": 4,
     "teamId": 2390,
     "school": "Miami",
-    "avgSeed": 3.83,
+    "avgSeed": 3.84,
     "playoff": 1.0
    },
    {
     "seed": 5,
     "teamId": 251,
     "school": "Texas",
-    "avgSeed": 5.29,
+    "avgSeed": 5.28,
     "playoff": 1.0
    },
    {
     "seed": 6,
-    "teamId": 154,
-    "school": "Wake Forest",
-    "avgSeed": 6.8,
+    "teamId": 2641,
+    "school": "Texas Tech",
+    "avgSeed": 6.1,
     "playoff": 1.0
    },
    {
     "seed": 7,
-    "teamId": 84,
-    "school": "Indiana",
-    "avgSeed": 6.83,
-    "playoff": 0.9718
+    "teamId": 154,
+    "school": "Wake Forest",
+    "avgSeed": 6.15,
+    "playoff": 1.0
    },
    {
     "seed": 8,
-    "teamId": 2641,
-    "school": "Texas Tech",
-    "avgSeed": 6.9,
-    "playoff": 1.0
+    "teamId": 84,
+    "school": "Indiana",
+    "avgSeed": 6.41,
+    "playoff": 0.9976
    },
    {
     "seed": 9,
     "teamId": 2633,
     "school": "Tennessee",
-    "avgSeed": 7.67,
+    "avgSeed": 8.32,
     "playoff": 1.0
    },
    {
     "seed": 10,
     "teamId": 2294,
     "school": "Iowa",
-    "avgSeed": 9.8,
-    "playoff": 1.0
+    "avgSeed": 10.47,
+    "playoff": 0.8396
    },
    {
     "seed": 11,
     "teamId": 252,
     "school": "BYU",
-    "avgSeed": 10.98,
-    "playoff": 0.7982
+    "avgSeed": 10.47,
+    "playoff": 0.9326
    },
    {
     "seed": 12,
     "teamId": 2335,
     "school": "Liberty",
     "avgSeed": 12.0,
-    "playoff": 0.7289
+    "playoff": 0.7466
    }
   ],
   "merit": [
@@ -540,7 +540,7 @@
     "seed": 5,
     "teamId": 2641,
     "school": "Texas Tech",
-    "avgSeed": 5.23,
+    "avgSeed": 5.24,
     "playoff": 1.0
    },
    {
@@ -548,53 +548,53 @@
     "teamId": 2335,
     "school": "Liberty",
     "avgSeed": 6.04,
-    "playoff": 0.7416
+    "playoff": 0.7596
    },
    {
     "seed": 7,
     "teamId": 84,
     "school": "Indiana",
-    "avgSeed": 6.55,
+    "avgSeed": 6.57,
     "playoff": 0.77
    },
    {
     "seed": 8,
     "teamId": 154,
     "school": "Wake Forest",
-    "avgSeed": 7.64,
+    "avgSeed": 7.65,
     "playoff": 1.0
    },
    {
     "seed": 9,
     "teamId": 251,
     "school": "Texas",
-    "avgSeed": 8.54,
+    "avgSeed": 8.55,
     "playoff": 1.0
    },
    {
     "seed": 10,
     "teamId": 167,
     "school": "New Mexico",
-    "avgSeed": 8.93,
+    "avgSeed": 8.94,
     "playoff": 0.6714
    },
    {
     "seed": 11,
     "teamId": 252,
     "school": "BYU",
-    "avgSeed": 9.59,
+    "avgSeed": 9.61,
     "playoff": 1.0
    },
    {
     "seed": 12,
     "teamId": 2633,
     "school": "Tennessee",
-    "avgSeed": 11.53,
-    "playoff": 0.774
+    "avgSeed": 11.54,
+    "playoff": 0.7697
    }
   ]
  },
- "fieldOverlap": 10.71,
+ "fieldOverlap": 10.84,
  "darkHorse": {
   "teamId": 2633,
   "school": "Tennessee",
@@ -603,10 +603,10 @@
   "color": "#ff8200",
   "meritRank": 11,
   "committeeRank": 5,
-  "titleOdds": 0.0295,
-  "titleOddsMerit": 0.0135,
+  "titleOdds": 0.0218,
+  "titleOddsMerit": 0.0134,
   "playoffOdds": 1.0,
-  "playoffOddsMerit": 0.774
+  "playoffOddsMerit": 0.7697
  },
  "models": {
   "game_backtest": {
@@ -645,9 +645,9 @@
   },
   "committee_backtest": {
    "pooled": {
-    "spearman_top25": 0.9274358974358973,
-    "top12_overlap": 10.75,
-    "top4_overlap": 3.333333333333333,
+    "spearman_top25": 0.9310256410256411,
+    "top12_overlap": 11.083333333333332,
+    "top4_overlap": 3.5,
     "final_week_top12_overlap": 11.5
    },
    "shipGate": {

@@ -82,6 +82,9 @@ def main() -> None:
     p.add_argument("--seed", type=int, default=2026)
     p.set_defaults(fn=cmd_predict)
 
+    sub.add_parser("bakeoff", help="LightGBM vs XGBoost walk-forward bake-off report").set_defaults(
+        fn=lambda _a: __import__("cfbml.reports.booster_bakeoff", fromlist=["main"]).main())
+
     args = ap.parse_args()
     args.fn(args)
 

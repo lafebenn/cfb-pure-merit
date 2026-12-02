@@ -66,7 +66,9 @@ A Python layer that publishes `public/data/predictions.json` every Sunday. The s
 - **Game model:** LightGBM margin regression plus isotonic win %. Inputs are as of kickoff: opponent-adjusted EPA and success rate, Elo, prior SP+, closing line, coach résumé, and roster experience/portal. No conference or brand.
 - **Committee emulator:** LambdaRank on every CFP committee ranking since 2014. It does see conference and brand, on purpose.
 - **Simulator:** 10k runs of the remaining schedule, then conference title games, then two brackets. *Real CFP* uses 5 auto-bid champions and is seeded by the emulator. *Pure Merit* is the top 12 of this board.
-- **Splits:** train 2014–21, validate 2022–23, test 2024–25 (walk-forward). Results are in `ml/reports/` (`game_backtest.json`, `committee_backtest.json`, `nil_era.md`).
+- **Splits:** train 2014–21, validate 2022–23, test 2024–25 (walk-forward). Results are in `ml/reports/` (`game_backtest.json`, `committee_backtest.json`, `nil_era.md`, `booster_bakeoff.md`, `lines_timing.md`).
+- **Booster:** production stays on LightGBM; `uv run cfbml bakeoff` compares XGBoost on the same walk-forward protocol and only recommends a switch if log loss improves by ≥0.005 with ship gates green.
+- **Bias hygiene:** Pure Merit field = formula top 12 (no committee). Dark horse ranks by `merit_champion`. Upset alerts sort by model−market edge. Closing `spread` for kickoff backtests; `spread_open` for mid-week bake-off path. Completed-season SP+/portal rows are frozen on refresh.
 
 ```bash
 cd ml
@@ -74,6 +76,7 @@ uv run cfbml ingest --refresh-current   # cached CFBD backfill 2013→now (~150 
 uv run cfbml features                   # as-of-kickoff feature table
 uv run cfbml train                      # backtest ship gate, then retrain game + committee models
 uv run cfbml predict                    # simulate + write public/data/predictions.json
+uv run cfbml bakeoff                    # LightGBM vs XGBoost report (keeps LGBM unless XGB wins)
 uv run pytest -q                        # TS parity, no-leakage, bracket invariants
 ```
 

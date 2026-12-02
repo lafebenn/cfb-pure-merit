@@ -1,0 +1,172 @@
+{
+  "by_season": {
+    "2024": {
+      "elo": {
+        "n": 798,
+        "brier": 0.19534616880142253,
+        "log_loss": 0.5681274856580945,
+        "accuracy": 0.6741854636591479
+      },
+      "market": {
+        "n": 798,
+        "brier": 0.18253784891102598,
+        "log_loss": 0.5366858691591704,
+        "accuracy": 0.7080200501253133
+      },
+      "lgb_full": {
+        "n": 798,
+        "brier": 0.18121234840058323,
+        "log_loss": 0.5336919110879803,
+        "accuracy": 0.7017543859649122
+      },
+      "lgb_nomarket": {
+        "n": 798,
+        "brier": 0.19272218649435297,
+        "log_loss": 0.5617858455643223,
+        "accuracy": 0.6904761904761905
+      },
+      "xgb_full": {
+        "n": 798,
+        "brier": 0.18195340396296744,
+        "log_loss": 0.5356367611455751,
+        "accuracy": 0.7017543859649122
+      },
+      "xgb_nomarket": {
+        "n": 798,
+        "brier": 0.19297710235499196,
+        "log_loss": 0.5646926862743202,
+        "accuracy": 0.6929824561403509
+      },
+      "lgb_open": {
+        "n": 798,
+        "brier": 0.18476298926726423,
+        "log_loss": 0.5443638053708424,
+        "accuracy": 0.7042606516290727
+      },
+      "xgb_open": {
+        "n": 798,
+        "brier": 0.18506962277107655,
+        "log_loss": 0.5443110780086702,
+        "accuracy": 0.7055137844611529
+      }
+    },
+    "2025": {
+      "elo": {
+        "n": 808,
+        "brier": 0.18380396781530464,
+        "log_loss": 0.5432502685746432,
+        "accuracy": 0.7252475247524752
+      },
+      "market": {
+        "n": 808,
+        "brier": 0.17477918019068903,
+        "log_loss": 0.5175760018780404,
+        "accuracy": 0.7363861386138614
+      },
+      "lgb_full": {
+        "n": 808,
+        "brier": 0.17735354630571998,
+        "log_loss": 0.5237708965915859,
+        "accuracy": 0.7301980198019802
+      },
+      "lgb_nomarket": {
+        "n": 808,
+        "brier": 0.18397159619105033,
+        "log_loss": 0.5418040793427488,
+        "accuracy": 0.7153465346534653
+      },
+      "xgb_full": {
+        "n": 808,
+        "brier": 0.17709687562137424,
+        "log_loss": 0.5223051832876405,
+        "accuracy": 0.719059405940594
+      },
+      "xgb_nomarket": {
+        "n": 808,
+        "brier": 0.18135131251961695,
+        "log_loss": 0.5344131609186673,
+        "accuracy": 0.7103960396039604
+      },
+      "lgb_open": {
+        "n": 808,
+        "brier": 0.18049450309152537,
+        "log_loss": 0.5318335384640206,
+        "accuracy": 0.7116336633663366
+      },
+      "xgb_open": {
+        "n": 808,
+        "brier": 0.1794548577356669,
+        "log_loss": 0.5291184301301569,
+        "accuracy": 0.7215346534653465
+      }
+    }
+  },
+  "pooled": {
+    "elo": {
+      "n": 1606,
+      "brier": 0.18953913368511915,
+      "log_loss": 0.555611426253718,
+      "accuracy": 0.6998754669987547
+    },
+    "market": {
+      "n": 1606,
+      "brier": 0.17863435929332222,
+      "log_loss": 0.5270714402904574,
+      "accuracy": 0.7222914072229141
+    },
+    "lgb_full": {
+      "n": 1606,
+      "brier": 0.17927093364799948,
+      "log_loss": 0.5287005164970172,
+      "accuracy": 0.7160647571606475
+    },
+    "lgb_nomarket": {
+      "n": 1606,
+      "brier": 0.18831964791087316,
+      "log_loss": 0.5517327527205916,
+      "accuracy": 0.702988792029888
+    },
+    "xgb_full": {
+      "n": 1606,
+      "brier": 0.17951001984092052,
+      "log_loss": 0.5289294666815583,
+      "accuracy": 0.7104607721046077
+    },
+    "xgb_nomarket": {
+      "n": 1606,
+      "brier": 0.18712801257480327,
+      "log_loss": 0.5494586535922732,
+      "accuracy": 0.7017434620174346
+    },
+    "lgb_open": {
+      "n": 1606,
+      "brier": 0.18261545699453885,
+      "log_loss": 0.5380596611238238,
+      "accuracy": 0.7079701120797012
+    },
+    "xgb_open": {
+      "n": 1606,
+      "brier": 0.18224475966484308,
+      "log_loss": 0.5366674544184842,
+      "accuracy": 0.7135740971357409
+    }
+  },
+  "decision": {
+    "winner": "lightgbm",
+    "reason": "XGB full log_loss 0.5289 vs LGBM 0.5287 (need \u22650.005 improvement and ship gates)",
+    "min_logloss_edge": 0.005,
+    "keep_production": "lightgbm"
+  },
+  "ship_gate": {
+    "lightgbm": {
+      "full_beats_elo_brier": true,
+      "full_within_1pct_market_logloss": true,
+      "nomarket_beats_elo_brier": true
+    },
+    "xgboost": {
+      "full_beats_elo_brier": true,
+      "full_within_1pct_market_logloss": true,
+      "nomarket_beats_elo_brier": true
+    }
+  }
+}

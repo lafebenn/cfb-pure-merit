@@ -137,17 +137,17 @@ export default function Podium({
             <dl className="grid w-full shrink-0 grid-cols-2 gap-x-5 gap-y-3 rounded-lg border border-border/80 bg-background/40 px-4 py-3 sm:max-w-[240px]">
               <div className="col-span-2">
                 <dt className="font-mono text-[10px] uppercase tracking-[0.2em] text-primary/80">
-                  Title odds · real CFP
+                  Title odds · Pure Merit
                 </dt>
                 <dd className="font-mono text-3xl font-semibold text-gold-bright">
-                  {pct(champOdds.real, 1)}
+                  {pct(champOdds.merit, 1)}
                 </dd>
               </div>
               <div>
                 <dt className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
-                  Pure Merit
+                  Real CFP
                 </dt>
-                <dd className="font-mono text-base font-semibold">{pct(champOdds.merit, 1)}</dd>
+                <dd className="font-mono text-base font-semibold">{pct(champOdds.real, 1)}</dd>
               </div>
               <div>
                 <dt className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground">

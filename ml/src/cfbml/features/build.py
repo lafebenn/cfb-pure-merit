@@ -31,7 +31,10 @@ TEAM_FEATURES = [
     # context
     "rest_days",
 ]
+# Closing consensus is for kickoff backtests. `spread_open` is the mid-week / early-line
+# path (train-serve mismatch if you train on close and publish on Sunday openers).
 MARKET_FEATURES = ["spread", "over_under"]
+MARKET_FEATURES_OPEN = ["spread_open", "over_under"]
 GAME_FEATURES = ["neutral_site", "conference_game", "postseason", "travel_km", "week",
                  "nil_era", "cfp12"]
 
@@ -191,6 +194,12 @@ def coach_features(coaches: pd.DataFrame, records: pd.DataFrame) -> pd.DataFrame
 
 
 def experience_features(teams: pd.DataFrame) -> pd.DataFrame:
+    """Season-level experience snapshot (constant for every game of a team-season).
+
+    Returning production and roster composition are treated as preseason inputs.
+    Portal net is also season-scoped; completed seasons are frozen at ingest
+    (see `write_processed`) so mid-year refreshes cannot rewrite early-season rows.
+    """
     ids = _team_ids(teams)
     ret = load_table("returning")
     usage = load_table("usage")
@@ -290,14 +299,19 @@ def assemble(frames: dict[str, pd.DataFrame], g: pd.DataFrame | None = None) -> 
     """One row per game: home_*, away_* team features, diffs, market, and context."""
     g = (frames["games"] if g is None else g).copy()
     teams = frames["teams"]
+    # SP+ prior = previous season's rating only (never same-season live SP+).
+    # Completed SP seasons are frozen in write_processed so refreshes don't rewrite history.
     sp = load_table("sp")
     ids = _team_ids(teams)
     sp["team_id"] = [ids.get((s + 1, t)) for s, t in zip(sp.season, sp.team)]
     sp = sp.dropna(subset=["team_id"]).astype({"team_id": int}).assign(season=sp.season + 1)
     sp = sp[["season", "team_id", "sp_rating"]].rename(columns={"sp_rating": "sp_prior"})
 
-    lines = load_table("lines").drop(columns=["season"]).drop_duplicates("game_id")
-    g = g.merge(lines[["game_id", "spread", "over_under"]], on="game_id", how="left")
+    lines = load_table("lines").drop(columns=["season"], errors="ignore").drop_duplicates("game_id")
+    line_cols = [c for c in ("spread", "spread_open", "over_under") if c in lines.columns]
+    g = g.merge(lines[["game_id", *line_cols]], on="game_id", how="left")
+    if "spread_open" not in g.columns:
+        g["spread_open"] = np.nan
     g["merit_week"] = np.where(g.season_type == "postseason", 99, g.week)
 
     loc = teams[["season", "team_id", "lat", "lon"]]
@@ -335,12 +349,17 @@ def assemble(frames: dict[str, pd.DataFrame], g: pd.DataFrame | None = None) -> 
     return g
 
 
-def feature_columns(market: bool) -> list[str]:
+def feature_columns(market: bool, *, line: str = "closing") -> list[str]:
+    """Feature list for the game model.
+
+    line="closing" uses consensus `spread` (kickoff / historical close).
+    line="open" uses `spread_open` for mid-week publish evaluations.
+    """
     cols = [f"diff_{c}" for c in TEAM_FEATURES]
     cols += ["home_elo", "away_elo", "home_merit_score", "away_merit_score"]
     cols += GAME_FEATURES
     if market:
-        cols += MARKET_FEATURES
+        cols += MARKET_FEATURES_OPEN if line == "open" else MARKET_FEATURES
     return cols
 
 

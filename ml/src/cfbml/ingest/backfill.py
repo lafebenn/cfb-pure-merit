@@ -245,8 +245,36 @@ def normalize(first: int, last: int, client: CfbdClient) -> dict[str, pd.DataFra
     return frames
 
 
+def _freeze_completed_seasons(name: str, fresh: pd.DataFrame,
+                              key_cols: list[str]) -> pd.DataFrame:
+    """Keep rows for seasons before the current one so mid-year refreshes cannot rewrite them.
+
+    Used for SP+ (live endpoint) and portal (entries accumulate). Current-season rows
+    still refresh so the weekly job sees new data.
+    """
+    from cfbml.config import current_season
+
+    path = PROCESSED_DIR / f"{name}.parquet"
+    if not path.exists() or "season" not in fresh.columns:
+        return fresh
+    old = pd.read_parquet(path)
+    if "season" not in old.columns:
+        return fresh
+    cur = current_season()
+    frozen = old[old.season < cur]
+    live = fresh[fresh.season >= cur]
+    out = pd.concat([frozen, live], ignore_index=True)
+    return out.drop_duplicates(key_cols, keep="last")
+
+
 def write_processed(frames: dict[str, pd.DataFrame]) -> None:
     PROCESSED_DIR.mkdir(parents=True, exist_ok=True)
+    if "sp" in frames:
+        frames["sp"] = _freeze_completed_seasons("sp", frames["sp"], ["season", "team"])
+    if "portal" in frames and "season" in frames["portal"].columns:
+        keys = [c for c in ("season", "origin", "destination", "player_id")
+                if c in frames["portal"].columns]
+        frames["portal"] = _freeze_completed_seasons("portal", frames["portal"], keys or ["season"])
     for name, df in frames.items():
         df.to_parquet(PROCESSED_DIR / f"{name}.parquet", index=False)
 

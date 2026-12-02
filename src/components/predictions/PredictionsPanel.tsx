@@ -7,9 +7,11 @@ function UpsetRow({ alert }: { alert: UpsetAlert }) {
   const dogIsHome = alert.underdog.teamId === alert.homeTeamId;
   const venue = alert.neutralSite ? "vs" : dogIsHome ? "vs" : "@";
   const edge =
-    alert.marketUnderdogWinProb === null
-      ? null
-      : alert.underdogWinProb - alert.marketUnderdogWinProb;
+    alert.edge !== undefined && alert.edge !== null
+      ? alert.edge
+      : alert.marketUnderdogWinProb === null
+        ? null
+        : alert.underdogWinProb - alert.marketUnderdogWinProb;
   return (
     <li className="flex items-center gap-3 py-3 first:pt-0 last:pb-0">
       <TeamLogo team={alert.underdog} size={30} />

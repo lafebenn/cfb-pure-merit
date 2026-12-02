@@ -28,8 +28,10 @@ export interface UpsetAlert {
   underdog: PredTeam;
   underdogWinProb: number;
   marketUnderdogWinProb: number | null;
+  edge?: number | null;
   spread: number | null;
   model: "full" | "nomarket";
+  favoriteRank?: number;
   score: number;
 }
 
